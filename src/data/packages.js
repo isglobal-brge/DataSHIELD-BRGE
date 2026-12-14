@@ -31,13 +31,6 @@ export const families = [
     tagline: 'Environmental exposure analysis',
     description:
       'Privacy-preserving analysis of the exposome — the totality of environmental exposures across the life course — using the DataSHIELD federated model.',
-    paper: {
-      authors: 'Marcon et al.',
-      venue: 'PLOS Computational Biology, 2021',
-      title:
-        'Orchestrating privacy-protected big data analyses of data from different resources with R and DataSHIELD',
-      url: 'https://doi.org/10.1371/journal.pcbi.1008880',
-    },
     repos: [
       { name: 'dsExposome', role: 'server', desc: 'Server-side exposome analysis functions.' },
       { name: 'dsExposomeClient', role: 'client', desc: 'Client functions for exposome analyses.' },
