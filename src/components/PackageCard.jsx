@@ -7,6 +7,13 @@ const roleStyles = {
   infra: 'bg-slate-500/15 text-slate-300 border-slate-400/30',
 }
 
+// A family's paper and online book, as rows above its repositories.
+const docLinks = (family) =>
+  [
+    family.paper && { kind: 'paper', url: family.paper.url, title: family.paper.title, label: family.paper.authors, note: family.paper.venue },
+    family.book && { kind: 'book', url: family.book.url, title: family.book.title, label: family.book.label, note: family.book.note },
+  ].filter(Boolean)
+
 export default function PackageCard({ family }) {
   return (
     <article
@@ -41,20 +48,20 @@ export default function PackageCard({ family }) {
       <p className="mb-5 text-sm leading-relaxed text-slate-300">{family.description}</p>
 
       <ul className="mt-auto space-y-2">
-        {family.paper && (
-          <li>
+        {docLinks(family).map((link) => (
+          <li key={link.kind}>
             <a
-              href={family.paper.url}
+              href={link.url}
               target="_blank"
               rel="noreferrer"
-              title={family.paper.title}
+              title={link.title}
               className="flex items-center gap-2 rounded-lg border border-brge-400/20 bg-brge-400/[0.07] px-3 py-2 transition hover:border-brge-400/40 hover:bg-brge-400/10"
             >
               <span className="shrink-0 rounded border border-brge-400/30 bg-brge-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-brge-200">
-                paper
+                {link.kind}
               </span>
-              <span className="text-sm font-medium text-brge-200">{family.paper.authors}</span>
-              <span className="truncate text-xs italic text-slate-400">{family.paper.venue}</span>
+              <span className="text-sm font-medium text-brge-200">{link.label}</span>
+              <span className="truncate text-xs italic text-slate-400">{link.note}</span>
               <svg
                 className="ml-auto h-3.5 w-3.5 shrink-0 text-slate-500 transition group-hover:text-brge-300"
                 viewBox="0 0 24 24"
@@ -66,7 +73,7 @@ export default function PackageCard({ family }) {
               </svg>
             </a>
           </li>
-        )}
+        ))}
         {family.repos.map((repo) => (
           <li key={repo.name}>
             <a

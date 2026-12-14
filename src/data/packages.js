@@ -37,6 +37,30 @@ export const families = [
     ],
   },
   {
+    id: 'resources',
+    title: 'Resources',
+    tagline: 'Data from different resources',
+    description:
+      'Resources point DataSHIELD to data held outside its tables — files, databases, cloud storage or computing services — which the server reads on demand, so big and complex data can be analysed where they live.',
+    paper: {
+      authors: 'Marcon et al.',
+      venue: 'PLOS Computational Biology, 2021',
+      title:
+        'Orchestrating privacy-protected big data analyses of data from different resources with R and DataSHIELD',
+      url: 'https://doi.org/10.1371/journal.pcbi.1008880',
+    },
+    book: {
+      label: 'Online book',
+      note: 'Bookdown',
+      title:
+        'Orchestrating privacy-protected big data analyses of data from different resources with R and DataSHIELD',
+      url: 'https://isglobal-brge.github.io/resource_bookdown/',
+    },
+    repos: [
+      { name: 'oracle.resourcer', role: 'helper', desc: 'Resource extension for Oracle databases.' },
+    ],
+  },
+  {
     id: 'omop',
     title: 'OMOP CDM',
     tagline: 'OMOP Common Data Model integration',
