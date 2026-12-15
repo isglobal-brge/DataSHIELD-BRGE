@@ -56,9 +56,7 @@ export const families = [
         'Orchestrating privacy-protected big data analyses of data from different resources with R and DataSHIELD',
       url: 'https://isglobal-brge.github.io/resource_bookdown/',
     },
-    repos: [
-      { name: 'oracle.resourcer', role: 'helper', desc: 'Resource extension for Oracle databases.' },
-    ],
+    repos: [],
   },
   {
     id: 'omop',
